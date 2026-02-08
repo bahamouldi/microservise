@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Film {
+  id          String    @id @default(uuid())
+  title       String
+  description String?
+  duration    Int       // minutes
+  releaseDate DateTime?
+
+  genreId String
+  genre   Genre     @relation(fields: [genreId], references: [id])
+
+  actors   Actor[]  @relation("FilmActors")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Genre {
+  id    String  @id @default(uuid())
+  name  String  @unique
+
+  films Film[]
+}
+
+model Actor {
+  id        String  @id @default(uuid())
+  firstName String
+  lastName  String
+
+  films Film[] @relation("FilmActors")
+}

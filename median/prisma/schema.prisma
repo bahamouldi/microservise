@@ -1,0 +1,61 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+// prisma/schema.prisma
+
+model Article {
+  id          Int      @id @default(autoincrement())
+  title       String   @unique
+  description String?
+  body        String @default("")
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+enum AccountRole {
+  ROLE_ADMIN
+  ROLE_USER
+}
+
+enum AccountStatus {
+  open
+  closed
+}
+
+model Account {
+ uid       String   @id @default(uuid())
+  login     String   @unique
+  password  String
+  roles     String[] @default(["ROLE_USER"])
+  status    String   @default("open")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tokens     Token[]
+}
+
+model Token {
+  id                    String   @id @default(uuid())
+  accessToken           String   @unique
+  accessTokenExpiresAt  DateTime
+  refreshToken          String   @unique
+  refreshTokenExpiresAt DateTime
+
+  accountUid            String
+  account               Account  @relation(fields: [accountUid], references: [uid], onDelete: Cascade)
+
+  createdAt             DateTime @default(now())
+}
