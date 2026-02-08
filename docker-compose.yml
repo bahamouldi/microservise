@@ -1,0 +1,61 @@
+version: "3.8"
+
+services:
+  # ── PostgreSQL databases ──────────────────────────────────
+  db-auth:
+    image: postgres:16-alpine
+    container_name: ms_db_auth
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: auth_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5440:5432"
+    volumes:
+      - pgdata_auth:/var/lib/postgresql/data
+
+  db-film:
+    image: postgres:16-alpine
+    container_name: ms_db_film
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: film_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5441:5432"
+    volumes:
+      - pgdata_film:/var/lib/postgresql/data
+
+  db-cinema:
+    image: postgres:16-alpine
+    container_name: ms_db_cinema
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cinema_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5442:5432"
+    volumes:
+      - pgdata_cinema:/var/lib/postgresql/data
+
+  db-booking:
+    image: postgres:16-alpine
+    container_name: ms_db_booking
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: booking_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5443:5432"
+    volumes:
+      - pgdata_booking:/var/lib/postgresql/data
+
+volumes:
+  pgdata_auth:
+  pgdata_film:
+  pgdata_cinema:
+  pgdata_booking:

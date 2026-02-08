@@ -85,6 +85,7 @@ export class AuthService {
   async validate(accessToken: string) {
     const tokenRow = await this.prisma.token.findUnique({
       where: { accessToken },
+      include: { account: { select: { uid: true, login: true, roles: true, status: true } } },
     });
 
     if (!tokenRow) throw new NotFoundException("Token non trouvé / invalide");
@@ -95,6 +96,7 @@ export class AuthService {
     return {
       accessToken: tokenRow.accessToken,
       accessTokenExpiresAt: tokenRow.accessTokenExpiresAt,
+      account: tokenRow.account,
     };
   }
 }
